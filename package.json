@@ -1,0 +1,16 @@
+{
+  "name": "kelisim",
+  "version": "0.1.0",
+  "description": "The payment is the contract: offers sealed inside shielded Zcash payments.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node app.mjs",
+    "test": "node --test test/",
+    "pay": "node scripts/pay.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

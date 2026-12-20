@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelisim · Offer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/offer.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- қошқар мүйіз (ram's horn): mirrored curls, repeated as a band -->
+    <pattern id="horn" width="28" height="12" patternUnits="userSpaceOnUse">
+      <path d="M14 11 C14 6 10 3 6.5 3 C3.5 3 2 5 3 7 C4 8.6 6.4 8.2 6.6 6.4 M14 11 C14 6 18 3 21.5 3 C24.5 3 26 5 25 7 C24 8.6 21.6 8.2 21.4 6.4"
+            fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+</svg>
+
+<main class="sheet" id="sheet" aria-live="polite">
+  <div class="band" aria-hidden="true"><svg width="100%" height="12"><rect width="100%" height="12" fill="url(#horn)"/></svg></div>
+
+  <header class="head">
+    <h1 class="title" id="title">Offer <span class="alt">· Оферта</span> <span class="no" id="no"></span></h1>
+    <span class="pill" id="pill"><i></i><span id="pillText">Loading…</span></span>
+  </header>
+
+  <div class="parties">
+    <div><span class="label">From</span><span id="from">…</span></div>
+    <div><span class="label">To</span><span id="to">…</span></div>
+  </div>
+
+  <div class="chain" id="chain" hidden></div>
+
+  <p class="terms" id="terms"></p>
+
+  <section class="price">
+    <div class="kzt" id="kzt"></div>
+    <div class="meta" id="zec"></div>
+    <div class="meta" id="valid"></div>
+  </section>
+
+  <section id="payBlock">
+    <a class="qr" id="qrLink" aria-label="Pay with a Zcash wallet"><img id="qr" alt="Zcash payment QR code" width="216" height="216"></a>
+    <a class="btn" id="pay">Pay = Accept</a>
+    <p class="fine">Paying this exact amount accepts these terms.</p>
+  </section>
+
+  <section id="sealBlock" hidden>
+    <div class="seal" id="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="132" height="132">
+        <circle cx="60" cy="60" r="54" fill="#F4B728"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#B9820F" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path id="arc" d="M60 60 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" fill="none"/>
+        <text font-family="Golos Text, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#5a3f06"><textPath href="#arc" textLength="222" lengthAdjust="spacing">KELISIM · КЕЛІСІМ · SEALED · </textPath></text>
+        <path d="M44 61 l11 11 l22 -24" fill="none" stroke="#1F1B16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <dl class="rows">
+      <div><dt>Accepted by payment</dt><dd id="sealedAt"></dd></div>
+      <div><dt>Transaction</dt><dd class="mono" id="tx"></dd></div>
+    </dl>
+  </section>
+
+  <section class="notice warn" id="notDeal" hidden></section>
+  <section class="notice" id="expired" hidden>This offer has expired, so paying it would not seal a deal. Ask the freelancer for a fresh one.</section>
+
+  <details class="check">
+    <summary>Check these terms</summary>
+    <p class="fine">Change anything below and the fingerprint will no longer match the sealed deal.</p>
+    <textarea id="checkText" rows="4" spellcheck="false"></textarea>
+    <div class="result" id="checkResult" role="status"></div>
+  </details>
+
+  <div class="fp"><span class="label">Fingerprint</span><button class="mono" id="fp" type="button" aria-label="Copy the full fingerprint"></button></div>
+
+  <div class="band" aria-hidden="true"><svg width="100%" height="12"><rect width="100%" height="12" fill="url(#horn)"/></svg></div>
+</main>
+
+<p class="foot" id="foot">Private: only you and the freelancer can read these terms on-chain.</p>
+<script src="/offer.js" type="module"></script>
+</body>
+</html>

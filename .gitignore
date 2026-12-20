@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.db
+*.db-*
+SEED*
+# internal planning notes (kept local)
+PLAN.md
+GATES.md
+VIDEO.md
