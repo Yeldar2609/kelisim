@@ -8,18 +8,19 @@ Zcash Build Weekend 2026 (Kazakhstan).
 
 ## 1. Team
 
+Solo project.
+
 | Name | Role |
 |---|---|
-| Yeldar Ali | product, pitch |
-| TBD | TBD |
-| TBD | TBD |
+| Yeldar Ali | Everything: product, design, build, testing, voiceover and launch video |
 
-- Primary challenge: Category III, Records & Verification (final category may change), plus the Overpay "Open for Business" challenge
+- Primary challenge: Category III, Records & Verification, plus the Overpay "Open for Business" challenge
+- Demo video: a 2:19 launch + demo film (real testnet footage of the bot and the offer page), posted in the Zcash Build Weekend Telegram submission topic
 - License: MIT
 - Network: Zcash testnet
 - Built before the event: nothing; planning started Dec 19, code written Dec 20
 - Reused components: zecd (zecrocks, Apache-2.0/MIT), qrcode npm package (MIT), Overpay inference API
-- AI assistance: code drafted with Claude Code; the team designed the product, reviewed and tested it
+- AI assistance: code drafted with Claude Code (and parts of the launch film with Codex); I designed the product, directed the build, reviewed and tested it
 
 ## 2. Project Description
 
