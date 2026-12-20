@@ -163,7 +163,7 @@ Requirements: Node.js >= 22.5 (uses `node:sqlite`), a Telegram account, an Overp
 npm install
 ```
 
-**zecd.** Download the zecd 0.10.0 Linux binary from https://github.com/zecrocks/zecd/releases (on Windows, run it inside WSL). Check it against `SHA256SUMS` from the same release:
+**zecd.** Download the zecd **0.11.0-rc1** (or newer) Linux binary (0.10.0 does not support the network upgrade testnet activated in December 2026; its sends are rejected by consensus) from https://github.com/zecrocks/zecd/releases (on Windows, run it inside WSL). Check it against `SHA256SUMS` from the same release:
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
@@ -227,6 +227,13 @@ By default Offer links point to `http://localhost:8787`. To open the page on a p
 
 ## 6. Testing
 
+**Verified live on Zcash testnet (20 Dec 2026), recorded in the demo video:**
+- Telegram bot @kelisim_deal_bot: a Russian sentence → terms drafted by Overpay inference → Offer with a fresh shielded address, ZIP-321 QR and link.
+- The Offer page served by the bot; its in-browser fingerprint check rejects a one-letter change ("Does not match").
+- zecd wallets syncing via testnet.zec.rocks; the client wallet received faucet funds (tx `d4c9f40b3ea0f935b58e657f441242ea66a16ad85751dafe70cb35988632ddfc`) and built a payment carrying the full terms memo for Offer #2.
+- Not yet verified end to end: that payment was rejected by testnet consensus because zecd 0.10.0 lacked the new network upgrade; after upgrading to 0.11.0-rc1 the funds were still locked by the expired attempt at the deadline. The sealing rules themselves are covered by the unit tests below.
+
+
 ```bash
 npm test
 ```
@@ -248,8 +255,8 @@ The bot, watcher, zecd and Overpay calls have no automated tests.
 - The memo is visible only to the payer, the payee and anyone holding a viewing key. Proving the Deal to a third party means revealing that one transaction.
 - It proves which terms were paid against, not who paid.
 - A client can strip or edit the memo. The money still arrives, but it is NOT a deal.
-- Wallets must keep the ZIP-321 memo. Tested so far: only zecd via `scripts/pay.mjs`.
-- TODO: Phone wallets tested: (fill in)
+- Wallets must keep the ZIP-321 memo. Tested so far: zecd (via `scripts/pay.mjs`, which builds the payment exactly from the ZIP-321 URI). Phone wallets (Zodl/Zashi, Zingo) are not tested yet; until they are, the bot's "Paid, NOT sealed" state covers a wallet that drops the memo.
+- Offer links point at the freelancer's own server (`localhost` by default). For a client on another device, set `PUBLIC_URL` to a tunnel such as cloudflared.
 - No automatic refunds. Shielded senders are private, so the freelancer settles wrong payments with the client directly.
 - Testnet only.
 - The self-funding top-up is simulated on testnet. The fee is a ledger entry, and no sweep to Overpay is implemented yet.

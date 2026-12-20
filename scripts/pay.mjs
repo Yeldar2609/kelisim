@@ -30,5 +30,5 @@ if (flags.includes('--tamper')) { // change the terms line, keep the old fingerp
 
 const client = zecd({ url: process.env.CLIENT_ZECD_URL || 'http://127.0.0.1:18242/', user: process.env.ZECD_USER || 'kz', password: process.env.CLIENT_ZECD_PASSWORD });
 console.log(`Paying ${amount} ZEC to ${req.address.slice(0, 16)}…\n--- memo the client accepts ---\n${memo}\n-------------------------------`);
-const txid = await client.send(req.address, amount, memo);
+const txid = await client.sendNow(req.address, amount, memo);
 console.log(`sent: ${txid}`);
